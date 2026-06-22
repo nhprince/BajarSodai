@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-white font-sans antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-surface/70 backdrop-blur-xl border border-border/50 rounded-2xl;
+  }
+
+  .glass-light {
+    @apply bg-surface-light/50 backdrop-blur-sm border border-border/30 rounded-xl;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium rounded-xl 
+           transition-all duration-300 hover:shadow-lg hover:shadow-accent/25 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-surface-light hover:bg-surface border border-border text-white 
+           font-medium rounded-xl transition-all duration-300 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-surface border border-border rounded-xl text-white 
+           placeholder-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent 
+           transition-all duration-300;
+  }
+
+  .card {
+    @apply glass p-4 hover:border-accent/30 transition-all duration-300 hover:-translate-y-1;
+  }
+
+  .container-main {
+    @apply max-w-[90rem] mx-auto px-4 md:px-8 lg:px-12;
+  }
+
+  .heading-1 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold;
+  }
+
+  .heading-2 {
+    @apply text-2xl md:text-3xl font-bold;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent;
+  }
+}
